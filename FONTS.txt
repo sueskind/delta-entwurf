@@ -1,0 +1,31 @@
+Schriften in diesem Ordner (assets/fonts/)
+==========================================
+
+Alle Schriften liegen als WOFF2-Dateien im Ordner assets/fonts/ und werden von dort
+geladen. Es gibt keine Verbindung zu Google Fonts oder einem anderen fremden Server.
+Alle Schriften stehen unter der SIL Open Font License 1.1 (OFL), die das Einbetten und
+Selbst-Hosten ausdrücklich erlaubt. Die Lizenztexte mit den Urheberangaben liegen in
+assets/fonts/licenses/.
+
+Bezogen wurden die Dateien als "latin"-Teilsatz aus den Fontsource-Paketen
+(https://fontsource.org, ausgeliefert über cdn.jsdelivr.net/npm/@fontsource...).
+
+Entwurf            Schrift          Dateien                                   Urheber / Quelle                                   Lizenz
+01 Delta Klassik   Open Sans        open-sans-latin-wght-{normal,italic}      The Open Sans Project Authors                      OFL 1.1
+                                                                              github.com/googlefonts/opensans
+02 Lesesaal        Source Serif 4   source-serif-4-latin-wght-{normal,italic} The Source Serif 4 Project Authors (Adobe)         OFL 1.1
+                                                                              github.com/adobe-fonts/source-serif
+                   Source Sans 3    source-sans-3-latin-wght-normal           Adobe                                              OFL 1.1
+                                                                              github.com/adobe-fonts/source-sans
+03 Raster          Archivo          archivo-latin-wght-normal                 The Archivo Project Authors (Omnibus-Type)         OFL 1.1
+                                                                              github.com/Omnibus-Type/Archivo
+04 Oberland        Fraunces         fraunces-latin-wght-{normal,italic}       The Fraunces Project Authors (Undercase Type)      OFL 1.1
+                                                                              github.com/undercasetype/Fraunces
+                   Figtree          figtree-latin-wght-normal                 The Figtree Project Authors (Erik Kennedy)         OFL 1.1
+                                                                              github.com/erikdkennedy/figtree
+05 Atlas           IBM Plex Sans    ibm-plex-sans-latin-{400,500,600}-normal, IBM Corp. (Reserved Font Name "Plex")              OFL 1.1
+                                    ibm-plex-sans-latin-400-italic            github.com/IBM/plex
+                   IBM Plex Mono    ibm-plex-mono-latin-{400,500}-normal      IBM Corp. (Reserved Font Name "Plex")              OFL 1.1
+                                                                              github.com/IBM/plex
+
+Die Übersichtsseite (index.html) verwendet nur die Systemschrift des jeweiligen Geräts.

@@ -1,5 +1,144 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Entwürfe</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;color:#222}p{font-size:1.1rem}</style>
-</head><body><p>Die Entwürfe folgen in Kürze.</p></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fünf Entwürfe für die neue Website | DELTA-Institut</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #f4f4f2; color: #222; font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: #1a4f8b; text-underline-offset: 0.18em; }
+  a:hover { color: #000; }
+  :focus-visible { outline: 3px solid #1a4f8b; outline-offset: 3px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 1.5rem; }
+  header { padding: 3rem 0 2rem; }
+  .hinweis { display: inline-block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #555; border: 1px solid #bbb; border-radius: 4px; padding: 0.15rem 0.6rem; margin: 0 0 1rem; }
+  h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.2; font-weight: 600; margin: 0 0 0.8rem; }
+  header p { max-width: 46rem; margin: 0 0 0.8rem; }
+  .liste { list-style: none; margin: 0; padding: 0 0 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .entwurf { background: #fff; border: 1px solid #d9d9d6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .bilder { display: grid; grid-template-columns: 1fr 22%; gap: 0.75rem; align-items: start; background: #e9e9e6; padding: 1rem; border-bottom: 1px solid #d9d9d6; }
+  .bilder img { display: block; width: 100%; height: auto; border: 1px solid #c9c9c5; border-radius: 3px; background: #fff; }
+  .text { padding: 1.3rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .nummer { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #555; margin: 0; }
+  h2 { font-size: 1.5rem; line-height: 1.2; margin: 0.1rem 0 0.2rem; font-weight: 600; }
+  .art { color: #555; font-size: 0.95rem; margin: 0 0 0.7rem; }
+  .text > p:not(.nummer):not(.art) { margin: 0 0 1.1rem; }
+  .seiten { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .seiten a { display: block; border: 1px solid #1a4f8b; border-radius: 4px; padding: 0.35rem 0.8rem; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .seiten a:hover { background: #1a4f8b; color: #fff; }
+  footer { border-top: 1px solid #d9d9d6; padding: 1.5rem 0 3rem; color: #555; font-size: 0.95rem; }
+  footer ul { margin: 0; padding-left: 1.2rem; max-width: 52rem; }
+  footer li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="hinweis">Entwürfe – nicht die fertige Website</p>
+  <h1>Fünf Entwürfe für die neue Website des DELTA-Instituts</h1>
+  <p>Jeder Entwurf zeigt dieselben drei Seiten mit den Texten, Bildern und PDF-Dateien der bisherigen Website: die Startseite, eine lange Textseite (Delta-Milieus) und die Publikationen. So lassen sich die fünf Richtungen direkt vergleichen.</p>
+  <p>Ein Klick auf ein Bild oder einen der Knöpfe öffnet den Entwurf. Zurück zu dieser Übersicht führt der Link „Alle fünf Entwürfe“ in der dunklen Leiste ganz oben auf jeder Seite.</p>
+</header>
+<main class="wrap">
+  <ul class="liste">
+      <li class="entwurf">
+        <a class="bilder" href="01-delta-klassik/index.html" aria-label="Entwurf 01 „Delta Klassik“ öffnen">
+          <img class="bild-gross" src="assets/thumbs/01-desktop.jpg" alt="Vorschau der Startseite von Entwurf 01 am großen Bildschirm" width="720" height="480" loading="lazy">
+          <img class="bild-handy" src="assets/thumbs/01-phone.jpg" alt="Vorschau der Startseite von Entwurf 01 am Handy" width="195" height="400" loading="lazy">
+        </a>
+        <div class="text">
+          <p class="nummer">Entwurf 01</p>
+          <h2>Delta Klassik</h2>
+          <p class="art">Nah am bisherigen Auftritt</p>
+          <p>Das vertraute Logo, das Gelb und das Grau des Instituts – aufgeräumt und zeitgemäß. Wer das Institut kennt, erkennt es sofort wieder.</p>
+          <ul class="seiten">
+            <li><a href="01-delta-klassik/index.html">Startseite</a></li>
+            <li><a href="01-delta-klassik/delta-milieus.html">Delta-Milieus</a></li>
+            <li><a href="01-delta-klassik/publikationen.html">Publikationen</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="entwurf">
+        <a class="bilder" href="02-lesesaal/index.html" aria-label="Entwurf 02 „Lesesaal“ öffnen">
+          <img class="bild-gross" src="assets/thumbs/02-desktop.jpg" alt="Vorschau der Startseite von Entwurf 02 am großen Bildschirm" width="720" height="480" loading="lazy">
+          <img class="bild-handy" src="assets/thumbs/02-phone.jpg" alt="Vorschau der Startseite von Entwurf 02 am Handy" width="195" height="400" loading="lazy">
+        </a>
+        <div class="text">
+          <p class="nummer">Entwurf 02</p>
+          <h2>Lesesaal</h2>
+          <p class="art">Neue Bildsprache</p>
+          <p>Wie eine wissenschaftliche Zeitschrift: Serifenschrift, Papierton, viel Ruhe. Der Text steht im Mittelpunkt.</p>
+          <ul class="seiten">
+            <li><a href="02-lesesaal/index.html">Startseite</a></li>
+            <li><a href="02-lesesaal/delta-milieus.html">Delta-Milieus</a></li>
+            <li><a href="02-lesesaal/publikationen.html">Publikationen</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="entwurf">
+        <a class="bilder" href="03-raster/index.html" aria-label="Entwurf 03 „Raster“ öffnen">
+          <img class="bild-gross" src="assets/thumbs/03-desktop.jpg" alt="Vorschau der Startseite von Entwurf 03 am großen Bildschirm" width="720" height="480" loading="lazy">
+          <img class="bild-handy" src="assets/thumbs/03-phone.jpg" alt="Vorschau der Startseite von Entwurf 03 am Handy" width="195" height="400" loading="lazy">
+        </a>
+        <div class="text">
+          <p class="nummer">Entwurf 03</p>
+          <h2>Raster</h2>
+          <p class="art">Weiterentwicklung des bisherigen Auftritts</p>
+          <p>Das Institutsgelb als kräftige Fläche, große klare Schrift, strenges Raster. Selbstbewusst und plakativ.</p>
+          <ul class="seiten">
+            <li><a href="03-raster/index.html">Startseite</a></li>
+            <li><a href="03-raster/delta-milieus.html">Delta-Milieus</a></li>
+            <li><a href="03-raster/publikationen.html">Publikationen</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="entwurf">
+        <a class="bilder" href="04-oberland/index.html" aria-label="Entwurf 04 „Oberland“ öffnen">
+          <img class="bild-gross" src="assets/thumbs/04-desktop.jpg" alt="Vorschau der Startseite von Entwurf 04 am großen Bildschirm" width="720" height="480" loading="lazy">
+          <img class="bild-handy" src="assets/thumbs/04-phone.jpg" alt="Vorschau der Startseite von Entwurf 04 am Handy" width="195" height="400" loading="lazy">
+        </a>
+        <div class="text">
+          <p class="nummer">Entwurf 04</p>
+          <h2>Oberland</h2>
+          <p class="art">Neue Bildsprache</p>
+          <p>Waldgrün und Sand, Navigation als Seitenleiste, weiche Karten. Freundlich und nahbar; betont die Ökologieforschung.</p>
+          <ul class="seiten">
+            <li><a href="04-oberland/index.html">Startseite</a></li>
+            <li><a href="04-oberland/delta-milieus.html">Delta-Milieus</a></li>
+            <li><a href="04-oberland/publikationen.html">Publikationen</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="entwurf">
+        <a class="bilder" href="05-atlas/index.html" aria-label="Entwurf 05 „Atlas“ öffnen">
+          <img class="bild-gross" src="assets/thumbs/05-desktop.jpg" alt="Vorschau der Startseite von Entwurf 05 am großen Bildschirm" width="720" height="480" loading="lazy">
+          <img class="bild-handy" src="assets/thumbs/05-phone.jpg" alt="Vorschau der Startseite von Entwurf 05 am Handy" width="195" height="400" loading="lazy">
+        </a>
+        <div class="text">
+          <p class="nummer">Entwurf 05</p>
+          <h2>Atlas</h2>
+          <p class="art">Neue Bildsprache</p>
+          <p>Nachtblau, sachlich und datennah, aufgebaut wie ein Nachschlagewerk. Die Anteile der Milieus stehen als Diagramm gleich auf der Startseite.</p>
+          <ul class="seiten">
+            <li><a href="05-atlas/index.html">Startseite</a></li>
+            <li><a href="05-atlas/delta-milieus.html">Delta-Milieus</a></li>
+            <li><a href="05-atlas/publikationen.html">Publikationen</a></li>
+          </ul>
+        </div>
+      </li>
+  </ul>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li>Das Menü zeigt in jedem Entwurf alle geplanten Seiten. Ausgearbeitet sind jeweils nur die drei oben genannten; die übrigen Menüpunkte führen noch nirgendwohin.</li>
+      <li>Die Sprachwahl „DE / EN“ ist nur angedeutet. Die Entwürfe sind auf Deutsch.</li>
+      <li>Alle Entwürfe passen sich an Handy, Tablet und großen Bildschirm an. Das kleine Bild neben der Vorschau zeigt jeweils die Handy-Ansicht.</li>
+      <li>Die Seiten kommen ohne Cookies, ohne Besucherzählung und ohne Inhalte fremder Anbieter aus.</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

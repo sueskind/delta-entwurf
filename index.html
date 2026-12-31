@@ -49,11 +49,17 @@
     .zeile { padding: 5px 8px; gap: 8px; }
     .tabs { gap: 1px; }
     .tabs a { padding: 7px 7px; }
-    .seiten a { padding: 5px 9px; }
+    .seiten { gap: 1px; }
+    .seiten a { padding: 5px 7px; }
     .hinweis:not(.meldung) { display: none; }
     .hinweis.meldung { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 5; white-space: normal;
       background: #1d1d1f; border: 1px solid #55555a; border-radius: 8px; padding: 9px 12px; }
     .schalter { margin-left: auto; }
+  }
+  @media (max-width: 380px) {
+    .seiten a { font-size: 12px; padding: 5px 5px; }
+    .schalter { font-size: 12px; gap: 4px; }
+    .zeile { gap: 5px; }
   }
 </style>
 </head>
@@ -81,8 +87,8 @@
       <li><a href="01-delta-klassik/delta-milieus.html" target="vorschau" data-datei="delta-milieus.html">Delta-Milieus</a></li>
       <li><a href="01-delta-klassik/publikationen.html" target="vorschau" data-datei="publikationen.html">Publikationen</a></li>
     </ul>
-    <span class="hinweis" id="hinweis" role="status">Nur diese drei Seiten sind ausgearbeitet. Blasse Links führen noch nirgends hin.</span>
-    <label class="schalter"><input type="checkbox" id="blass" checked> <span><span class="lang">Links ohne Seite </span>blass<span class="lang"> zeigen</span></span></label>
+    <span class="hinweis" id="hinweis" role="status"></span>
+    <label class="schalter"><input type="checkbox" id="grau" checked> <span><span class="lang">Links ohne Seite </span>ausgegraut<span class="lang"> zeigen</span></span></label>
     <a class="neu" id="neu" href="01-delta-klassik/index.html" target="_blank" rel="noopener">Ohne Rahmen öffnen ↗</a>
   </div>
 </nav>
@@ -94,7 +100,7 @@
   var seitenLinks = Array.prototype.slice.call(document.querySelectorAll('#seiten a'));
   var neu = document.getElementById('neu');
   var hinweis = document.getElementById('hinweis');
-  var blass = document.getElementById('blass');
+  var grau = document.getElementById('grau');
   var standardHinweis = hinweis.textContent;
   var seiten = seitenLinks.map(function (a) { return a.dataset.datei; });
   var aktuell = { ordner: tabs[0].dataset.ordner, datei: 'index.html' };
@@ -141,7 +147,7 @@
     var stil = d.getElementById('rahmen-stil');
     if (!stil) { stil = d.createElement('style'); stil.id = 'rahmen-stil'; d.head.appendChild(stil); }
     stil.textContent = 'a[data-ohne-seite]{cursor:not-allowed !important}' +
-      (blass.checked ? 'a[data-ohne-seite="kurz"]{opacity:.4 !important}' : '');
+      (grau.checked ? 'a[data-ohne-seite="kurz"]{opacity:.4 !important}' : '');
     Array.prototype.forEach.call(d.querySelectorAll('a[href="#"]:not([data-ohne-seite])'), function (a) {
       var text = (a.textContent || '').replace(/\s+/g, ' ').trim();
       a.setAttribute('data-ohne-seite', text.length <= 40 ? 'kurz' : 'lang');   // whole cards are not dimmed
@@ -160,7 +166,7 @@
   seitenLinks.forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); zeige((lage() || aktuell).ordner, a.dataset.datei); });
   });
-  blass.addEventListener('change', kennzeichne);
+  grau.addEventListener('change', kennzeichne);
   frame.addEventListener('load', function () {
     var jetzt = lage();
     if (jetzt) markiere(jetzt.ordner, jetzt.datei);

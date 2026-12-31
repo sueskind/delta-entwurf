@@ -29,3 +29,19 @@ Entwurf            Schrift          Dateien                                   Ur
                                                                               github.com/IBM/plex
 
 Die Übersichtsseite (index.html) verwendet nur die Systemschrift des jeweiligen Geräts.
+
+Ergänzung für die Entwürfe 06 bis 10 (gleiche Bezugsquelle, gleiche Lizenz, Lizenztexte in assets/fonts/licenses/)
+
+Entwurf            Schrift                 Dateien                                        Urheber / Quelle                                   Lizenz
+06 Zweiklang       Lato                    lato-latin-{300,400,700,900}-normal,           Łukasz Dziedzic (Reserved Font Name "Lato")        OFL 1.1
+                                           lato-latin-400-italic                          latofonts.com
+07 Mosaik          Manrope                 manrope-latin-wght-normal                      The Manrope Project Authors                        OFL 1.1
+                                                                                          github.com/googlefonts/manrope
+08 Chronik         Bitter                  bitter-latin-wght-{normal,italic}              The Bitter Project Authors                         OFL 1.1
+                                                                                          github.com/solmatas/BitterPro
+                   Work Sans               work-sans-latin-wght-normal                    The Work Sans Project Authors                      OFL 1.1
+                                                                                          github.com/weiweihuanghuang/Work-Sans
+09 Anthrazit       Instrument Sans         instrument-sans-latin-wght-normal              The Instrument Sans Project Authors                OFL 1.1
+                                                                                          github.com/Instrument/instrument-sans
+10 Spektrum        Atkinson Hyperlegible   atkinson-hyperlegible-latin-{400,700}-normal,  Braille Institute of America, Inc.                 OFL 1.1
+                                           atkinson-hyperlegible-latin-400-italic         brailleinstitute.org/freefont

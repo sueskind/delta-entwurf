@@ -14,58 +14,83 @@
     font: 400 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     background: #1d1d1f; color: #e9e9ea;
   }
-  .leiste {
-    flex: none; display: flex; align-items: center; gap: 14px;
-    padding: 7px 12px; background: #1d1d1f; border-bottom: 1px solid #000;
-  }
-  .titel { flex: none; font-weight: 600; letter-spacing: .01em; color: #a9a9ae; }
-  .tabs {
-    flex: 1 1 auto; min-width: 0; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none;
-    overflow-x: auto; scrollbar-width: none;
-  }
+  .leiste { flex: none; background: #1d1d1f; border-bottom: 1px solid #000; }
+  .zeile { display: flex; align-items: center; gap: 14px; padding: 6px 12px; }
+  .zeile + .zeile { border-top: 1px solid #2c2c2f; padding-top: 5px; padding-bottom: 5px; }
+  .titel { flex: none; width: 62px; font-weight: 600; letter-spacing: .01em; color: #a9a9ae; }
+  .tabs, .seiten { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .tabs { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tabs a {
+  .seiten { flex: none; }
+  .tabs a, .seiten a {
     display: block; white-space: nowrap; padding: 7px 13px; border-radius: 7px;
     color: #d6d6d9; text-decoration: none;
   }
+  .seiten a { padding: 5px 11px; font-size: 13px; }
   .tabs a .nr { color: #8d8d93; margin-right: 6px; font-variant-numeric: tabular-nums; }
-  .tabs a:hover { background: #2e2e31; color: #fff; }
+  .tabs a:hover, .seiten a:hover { background: #2e2e31; color: #fff; }
   .tabs a[aria-current="true"] { background: #f4f4f5; color: #111; font-weight: 600; }
   .tabs a[aria-current="true"] .nr { color: #6b6b70; }
-  .tabs a:focus-visible, .neu:focus-visible { outline: 2px solid #7db4ff; outline-offset: 1px; }
-  .neu {
-    flex: none; color: #a9a9ae; text-decoration: none; padding: 7px 4px; white-space: nowrap;
-  }
+  .seiten a[aria-current="true"] { background: #3a3a3e; color: #fff; font-weight: 600; }
+  a:focus-visible, input:focus-visible { outline: 2px solid #7db4ff; outline-offset: 1px; }
+  .hinweis { flex: 1 1 auto; min-width: 0; color: #a9a9ae; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hinweis.meldung { color: #ffd76a; }
+  .schalter { flex: none; display: flex; align-items: center; gap: 6px; color: #c9c9cd; font-size: 13px; white-space: nowrap; cursor: pointer; }
+  .schalter input { accent-color: #f4f4f5; margin: 0; }
+  .neu { flex: none; color: #a9a9ae; text-decoration: none; font-size: 13px; white-space: nowrap; }
   .neu:hover { color: #fff; }
   iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #fff; }
-  @media (max-width: 720px) {
-    .titel, .neu { display: none; }
-    .leiste { padding: 6px 8px; }
+  @media (max-width: 860px) {
+    .titel, .neu, .schalter span.lang { display: none; }
+    .zeile { padding: 5px 8px; gap: 8px; }
     .tabs a { padding: 7px 11px; }
+    .seiten a { padding: 5px 9px; }
     .tabs a:not([aria-current]) .name { display: none; }
     .tabs a:not([aria-current]) .nr { margin-right: 0; color: #d6d6d9; }
+    .hinweis:not(.meldung) { display: none; }
+    .hinweis.meldung { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 5; white-space: normal;
+      background: #1d1d1f; border: 1px solid #55555a; border-radius: 8px; padding: 9px 12px; }
+    .schalter { margin-left: auto; }
   }
 </style>
 </head>
 <body>
 <nav class="leiste" aria-label="Entwürfe">
-  <span class="titel">Entwürfe</span>
-  <ul class="tabs">
-    <li><a href="01-delta-klassik/index.html" target="vorschau" data-ordner="01-delta-klassik" aria-current="true"><span class="nr">01</span><span class="name">Delta Klassik</span></a></li>
-    <li><a href="02-lesesaal/index.html" target="vorschau" data-ordner="02-lesesaal"><span class="nr">02</span><span class="name">Lesesaal</span></a></li>
-    <li><a href="03-raster/index.html" target="vorschau" data-ordner="03-raster"><span class="nr">03</span><span class="name">Raster</span></a></li>
-    <li><a href="04-oberland/index.html" target="vorschau" data-ordner="04-oberland"><span class="nr">04</span><span class="name">Oberland</span></a></li>
-    <li><a href="05-atlas/index.html" target="vorschau" data-ordner="05-atlas"><span class="nr">05</span><span class="name">Atlas</span></a></li>
-  </ul>
-  <a class="neu" id="neu" href="01-delta-klassik/index.html" target="_blank" rel="noopener">Ohne Rahmen öffnen ↗</a>
+  <div class="zeile">
+    <span class="titel">Entwurf</span>
+    <ul class="tabs" id="tabs">
+      <li><a href="01-delta-klassik/index.html" target="vorschau" data-ordner="01-delta-klassik" aria-current="true"><span class="nr">01</span><span class="name">Delta Klassik</span></a></li>
+      <li><a href="02-lesesaal/index.html" target="vorschau" data-ordner="02-lesesaal"><span class="nr">02</span><span class="name">Lesesaal</span></a></li>
+      <li><a href="03-raster/index.html" target="vorschau" data-ordner="03-raster"><span class="nr">03</span><span class="name">Raster</span></a></li>
+      <li><a href="04-oberland/index.html" target="vorschau" data-ordner="04-oberland"><span class="nr">04</span><span class="name">Oberland</span></a></li>
+      <li><a href="05-atlas/index.html" target="vorschau" data-ordner="05-atlas"><span class="nr">05</span><span class="name">Atlas</span></a></li>
+    </ul>
+    <a class="neu" id="neu" href="01-delta-klassik/index.html" target="_blank" rel="noopener">Ohne Rahmen öffnen ↗</a>
+  </div>
+  <div class="zeile">
+    <span class="titel">Seite</span>
+    <ul class="seiten" id="seiten">
+      <li><a href="01-delta-klassik/index.html" target="vorschau" data-datei="index.html" aria-current="true">Startseite</a></li>
+      <li><a href="01-delta-klassik/delta-milieus.html" target="vorschau" data-datei="delta-milieus.html">Delta-Milieus</a></li>
+      <li><a href="01-delta-klassik/publikationen.html" target="vorschau" data-datei="publikationen.html">Publikationen</a></li>
+    </ul>
+    <span class="hinweis" id="hinweis" role="status">Nur diese drei Seiten sind ausgearbeitet. Blasse Links führen noch nirgends hin.</span>
+    <label class="schalter"><input type="checkbox" id="blass" checked> <span><span class="lang">Links ohne Seite </span>blass<span class="lang"> zeigen</span></span></label>
+  </div>
 </nav>
 <iframe name="vorschau" id="vorschau" src="01-delta-klassik/index.html" title="Vorschau des gewählten Entwurfs"></iframe>
 <script>
 (function () {
   var frame = document.getElementById('vorschau');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
+  var seitenLinks = Array.prototype.slice.call(document.querySelectorAll('#seiten a'));
   var neu = document.getElementById('neu');
-  var seiten = ['index.html', 'delta-milieus.html', 'publikationen.html'];
+  var hinweis = document.getElementById('hinweis');
+  var blass = document.getElementById('blass');
+  var standardHinweis = hinweis.textContent;
+  var seiten = seitenLinks.map(function (a) { return a.dataset.datei; });
+  var aktuell = { ordner: tabs[0].dataset.ordner, datei: 'index.html' };
+  var uhr;
 
   function lage() {                      // which draft and page the frame shows right now
     try {
@@ -73,35 +98,67 @@
       var datei = teile[teile.length - 1] || '';
       var ordner = teile[teile.length - 2] || '';
       if (/^\d\d-/.test(datei)) { ordner = datei; datei = 'index.html'; }   // ".../03-raster/"
+      if (!tabs.some(function (a) { return a.dataset.ordner === ordner; })) return null;
       return { ordner: ordner, datei: seiten.indexOf(datei) >= 0 ? datei : 'index.html' };
     } catch (e) { return null; }
   }
   function markiere(ordner, datei) {
+    aktuell = { ordner: ordner, datei: datei };
     tabs.forEach(function (a) {
       if (a.dataset.ordner === ordner) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       else a.removeAttribute('aria-current');
+      a.href = a.dataset.ordner + '/' + datei;
+    });
+    seitenLinks.forEach(function (a) {
+      if (a.dataset.datei === datei) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.href = ordner + '/' + a.dataset.datei;
     });
     neu.href = ordner + '/' + datei;
     if (location.hash.slice(1) !== ordner + '/' + datei) history.replaceState(null, '', '#' + ordner + '/' + datei);
   }
-  tabs.forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();               // stay on the same kind of page when switching drafts
-      var jetzt = lage();
-      var datei = jetzt ? jetzt.datei : 'index.html';
-      frame.src = a.dataset.ordner + '/' + datei;
-      markiere(a.dataset.ordner, datei);
+  function zeige(ordner, datei) { frame.src = ordner + '/' + datei; markiere(ordner, datei); }
+  function melde(text) {
+    clearTimeout(uhr);
+    hinweis.textContent = text; hinweis.classList.add('meldung');
+    uhr = setTimeout(function () { hinweis.textContent = standardHinweis; hinweis.classList.remove('meldung'); }, 3500);
+  }
+
+  // Links in the drafts that lead nowhere (href="#"): mark them and explain a click.
+  function kennzeichne() {
+    var d;
+    try { d = frame.contentDocument; } catch (e) { return; }
+    if (!d || !d.head) return;
+    var stil = d.getElementById('rahmen-stil');
+    if (!stil) { stil = d.createElement('style'); stil.id = 'rahmen-stil'; d.head.appendChild(stil); }
+    stil.textContent = 'a[data-ohne-seite]{cursor:not-allowed !important}' +
+      (blass.checked ? 'a[data-ohne-seite="kurz"]{opacity:.4 !important}' : '');
+    Array.prototype.forEach.call(d.querySelectorAll('a[href="#"]:not([data-ohne-seite])'), function (a) {
+      var text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      a.setAttribute('data-ohne-seite', text.length <= 40 ? 'kurz' : 'lang');   // whole cards are not dimmed
+      a.setAttribute('aria-disabled', 'true');
+      a.title = 'Im Entwurf noch ohne Seite';
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        melde('„' + (text.length > 40 ? text.slice(0, 38) + '…' : text || 'Dieser Link') + '“ führt im Entwurf noch nirgends hin.');
+      });
     });
+  }
+
+  tabs.forEach(function (a) {            // switching drafts keeps the same kind of page
+    a.addEventListener('click', function (ev) { ev.preventDefault(); zeige(a.dataset.ordner, (lage() || aktuell).datei); });
   });
+  seitenLinks.forEach(function (a) {
+    a.addEventListener('click', function (ev) { ev.preventDefault(); zeige((lage() || aktuell).ordner, a.dataset.datei); });
+  });
+  blass.addEventListener('change', kennzeichne);
   frame.addEventListener('load', function () {
     var jetzt = lage();
-    if (jetzt && tabs.some(function (a) { return a.dataset.ordner === jetzt.ordner; })) markiere(jetzt.ordner, jetzt.datei);
+    if (jetzt) markiere(jetzt.ordner, jetzt.datei);
+    kennzeichne();
   });
-  var start = location.hash.slice(1).match(/^(\d\d-[a-z-]+)\/([a-z-]+\.html)$/);   // a shared link opens the same view
-  if (start && tabs.some(function (a) { return a.dataset.ordner === start[1]; }) && seiten.indexOf(start[2]) >= 0) {
-    frame.src = start[1] + '/' + start[2];
-    markiere(start[1], start[2]);
-  }
+  var start = location.hash.slice(1).match(/^(\d\d-[a-z0-9-]+)\/([a-z-]+\.html)$/);   // a shared link opens the same view
+  if (start && tabs.some(function (a) { return a.dataset.ordner === start[1]; }) && seiten.indexOf(start[2]) >= 0) zeige(start[1], start[2]);
+  else kennzeichne();
 })();
 </script>
 </body>
